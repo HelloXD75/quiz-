@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How Well Do You Know Me? 💖</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #fff0ff);
+      color: #ff3366;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 30px;
+    }
+
+    .quiz-container {
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px #ff99cc;
+    }
+
+    .question {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .options button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 15px;
+      background-color: #ff6699;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 80%;
+    }
+
+    .options button:hover {
+      background-color: #ff3366;
+      transform: scale(1.05);
+    }
+
+    #result {
+      font-size: 1.8em;
+      margin-top: 30px;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 1em;
+      color: #ff6699;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 How Well Do You Know Me? 💖</h1>
+
+  <div class="quiz-container" id="quiz"></div>
+
+  <div id="result"></div>
+
+  <footer>Test your friendship with HelloXD! 💕</footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "What game would I probably get obsessed with?",
+        options: ["Roblox", "Minecraft", "Fortnite", "Any random game"],
+        answer: "Roblox"
+      },
+      {
+        question: "What annoys me the most?",
+        options: ["Loud chewing", "People being annoying", "Ovb you and hector.", "Waking up early"],
+        answer: "Ovb you and hector."
+      },
+      {
+        question: "What do I say the most?",
+        options: ["“huh”", "“What??”", "“That’s crazy”", "“Nah”"],
+        answer: "“huh”"
+      },
+      {
+        question: "Who usually texts first?",
+        options: ["Alondra", "Jocelyn", "Both of us", "None of us (Sadly.)"],
+        answer: "Both of us"
+      },
+      {
+        question: "If I were in a horror movie, what would I probably do?",
+        options: [
+          "Run away immediately",
+          "Hide",
+          "Trip while running",
+          "Try to fight the monster and then run away (=^ェ^=)"
+        ],
+        answer: "Try to fight the monster and then run away (=^ェ^=)"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizContainer = document.getElementById("quiz");
+    const resultDiv = document.getElementById("result");
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="question">${q.question}</div>
+        <div class="options">
+          ${q.options.map(option => `<button onclick="selectAnswer('${option}')">${option}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function selectAnswer(selected) {
+      if(selected === quizData[currentQuestion].answer) score++;
+      currentQuestion++;
+      if(currentQuestion < quizData.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizContainer.style.display = "none";
+      let message = "";
+      if(score === 5) message = "YIPEE! YOU KNOW ME SO MUCH. THANK YOU FOR BEING MY FRIEND ❤";
+      else if(score === 4) message = "Okay wow, you actually know me REALLY well. Respect. (ヽ´ω`)";
+      else if(score === 3) message = "Pretty Good Friend! You know me kinda well but you missed a few things.";
+      else if(score === 2) message = "You might need to hang out with me more 😉";
+      else message = "Awh shucks! 💔 Better luck next time!";
+      
+      resultDiv.innerHTML = `🎉 You got ${score} out of ${quizData.length} correct! 🎉<br><br>${message}`;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
